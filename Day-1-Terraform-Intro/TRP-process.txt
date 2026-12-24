@@ -1,0 +1,22 @@
+How works Terraform 
+
+1. Authentication using CLI keys (Access/Secrete key)
+
+2. you do should register in terraform which platform you want to register 
+	# terraform inside provide specific provider info
+	# google--> terraform install --> latest version--> windows--> download
+	  local (download)--> Extract--> (Copy path of .exe)--> ENV-account environment variable-->
+	  Path--> Edit--> New,(paste)--> 
+	# provider.tf = where can add provider information
+	# version.tf  = where we can add version
+	# variable.tf = where we can add variables constrains
+	# main.tf     = where we can add main resources 
+
+3. terraform commands 
+	# terraform init    = it will initialise the provider plugin into working directory.
+	# terraform plan    = give a view that which resources are creating.
+	# terraform apply   = create resources
+	# terraform destroy = delete resources 
+______________________________________________________________________________________________________________________
+
+4.
