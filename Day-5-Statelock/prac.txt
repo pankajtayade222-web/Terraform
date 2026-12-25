@@ -1,0 +1,18 @@
+# State remote backend --> (s3 bucket) we will store inside s3 our statefile, which is using both developers.
+
+## When you you adding a (remote (backend block)) inside your source code, your statefile update inside s3 bucket only.
+## backend.tf block
+
+
+
+
+
+
+
+
+
+# Both developer are update the statefile at the same time, state file update the runtime.
+
+# Always statefile recomended inside (remote), not a (local).
+# On project working time we are use (same statefile) not individual.
+# Statefile alway store inside our local, if we not write a (remote backend block).
