@@ -1,0 +1,5 @@
+# .terraform            = file will create sence after ( terraform init )
+# .terraform.lock.hcl   = file will create sence after ( terraform init )
+# terraform statefile   = will create sence after ( terraform apply )
+
+# terraform.tfstate --> which help to track a resources to wards desired (configuration) to current state (infrastructure)
