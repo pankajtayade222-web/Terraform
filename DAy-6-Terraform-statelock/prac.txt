@@ -1,0 +1,5 @@
+# you have 2 developers
+# 1 is for linux and 2 is for terraform
+# dev-1 created vpc,subnet using terraform code, also mannualy create s3 bucket 
+# dev-2 created manually ec2, 
+
