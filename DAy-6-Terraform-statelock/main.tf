@@ -15,3 +15,8 @@ resource "aws_subnet" "name" {
     }
   
 }
+
+resource "aws_s3_bucket" "name" {
+    bucket = "abc-def-bucket-2"
+  
+}
