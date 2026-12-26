@@ -20,3 +20,13 @@ resource "aws_s3_bucket" "name" {
     bucket = "abc-def-bucket-2"
   
 }
+
+resource "aws_s3_bucket" "name-1" {
+    bucket = "baw-def-bucket-3"
+  
+}
+
+resource "aws_s3_bucket" "name-1" {
+    bucket = "aaa-bbb-bucket-4"
+  
+}
