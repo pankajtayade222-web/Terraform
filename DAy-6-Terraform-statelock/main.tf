@@ -26,7 +26,7 @@ resource "aws_s3_bucket" "name-1" {
   
 }
 
-resource "aws_s3_bucket" "name-1" {
+resource "aws_s3_bucket" "name-2" {
     bucket = "aaa-bbb-bucket-4"
   
 }
