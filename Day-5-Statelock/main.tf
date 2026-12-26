@@ -4,7 +4,7 @@ resource "aws_vpc" "name" {
     tags = {
         Name = "dev"
     } 
-}
+} 
 
 resource "aws_subnet" "name" {
     cidr_block = "10.0.0.0/24"
