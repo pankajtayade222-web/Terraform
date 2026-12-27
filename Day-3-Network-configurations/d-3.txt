@@ -1,0 +1,3 @@
+# Create a resources
+
+1. create a vpc

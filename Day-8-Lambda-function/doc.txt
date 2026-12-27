@@ -1,0 +1,5 @@
+# create lambda function
+
+1. create iam role (name = lqmbda-role) 
+2. create lambda function with attached iam role 
+3. 

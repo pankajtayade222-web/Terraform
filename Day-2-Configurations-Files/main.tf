@@ -45,3 +45,10 @@ resource "aws_subnet" "example-2" {
 #   }
 # }
 
+
+
+## output.tf ##
+# output "privateIp" {
+#   value = aws_instance.dev.private_ip
+
+#}
