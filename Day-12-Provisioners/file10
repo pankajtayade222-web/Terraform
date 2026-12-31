@@ -1,0 +1,12 @@
+hi this is pankaj 
+
+
+# If we have to changesinside provisioner files inside content 
+  it not track (No changes)
+  1. terraform taint aws_instance.server 
+      ==> if you run this cmd your server will recreated also changes. 
+      (tain --> plan --> apply)
+      
+  2. terraform untaint aws_instance.server 
+      ==> if you run this cmd you can undo your changes with new server creation 
+     
