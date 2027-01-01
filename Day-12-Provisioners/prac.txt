@@ -155,3 +155,11 @@ resource "null_resource" "run_script" {
 #Use terraform taint to manually mark the resource for recreation:
 #terraform taint null_resource.run_script
 # terraform apply
+
+
+
+
+
+
+
+# How remote execution will work ?

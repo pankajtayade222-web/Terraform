@@ -95,53 +95,61 @@ resource "aws_instance" "server" {
     Name = "UbuntuServer"
   }
 
-  connection {
-    type        = "ssh"
-    user        = "ubuntu"                          # ✅ Correct for Ubuntu AMIs
-    # private_key = file("~/.ssh/id_ed25519")   
-    private_key = file("C:/Users/panka/.ssh/id_ed25519")         # Path to private key
-    host        = self.public_ip  #or we can use aws_instance.server.public_ip
-    timeout     = "5m"
-  }
+#   connection {
+#     type        = "ssh"
+#     user        = "ubuntu"                          # ✅ Correct for Ubuntu AMIs
+#     # private_key = file("~/.ssh/id_ed25519")   
+#     private_key = file("C:/Users/panka/.ssh/id_ed25519")         # Path to private key
+#     host        = self.public_ip  #or we can use aws_instance.server.public_ip
+#     timeout     = "5m"
+#   }
 
  
-  provisioner "file" {                       # copy from local to remote repo
-    source      = "file10"
-    destination = "/home/ubuntu/file10" #destination path on the remote instance copy the file10 from local to remote instance with the name file10
-  }
-
-  provisioner "remote-exec" {                # remote inside executed 
-    inline = [
-      "touch /home/ubuntu/file200",
-      "echo 'hello from multicloud devops FDE nareshit 9:00 am ' >> /home/ubuntu/file200"
-    ]
-  }
-   provisioner "local-exec" {                # touch file500 will created inside local repo
-    command = "touch file500" 
-    
-   
- }
- }
-
-# resource "null_resource" "run_script" {
-
-#     connection {
-#       host        = aws_instance.server.public_ip
-#       user        = "ubuntu"
-#       private_key = file("~/.ssh/id_ed25519")
-#     }
-#      provisioner "file" {
-#     source      = "dev.sh"
-#     destination = "/home/ubuntu/dev.sh" #destination path on the remote instance copy the file10 from local to remote instance with the name file10
+#   provisioner "file" {                       # copy from local to remote repo
+#     source      = "file10"
+#     destination = "/home/ubuntu/file10" #destination path on the remote instance copy the file10 from local to remote instance with the name file10
 #   }
 
-#   provisioner "remote-exec" {
+#   provisioner "remote-exec" {                # remote inside executed 
 #     inline = [
-#        #"echo 'hello from veera FDE NIT' >> /home/ubuntu/file200",
-      
-#         "bash /home/ubuntu/dev.sh" # Assuming dev.sh is already on the instance 
+#       "touch /home/ubuntu/file200",
+#       "echo 'hello from multicloud devops FDE nareshit 9:00 am ' >> /home/ubuntu/file200"
 #     ]
 #   }
+#    provisioner "local-exec" {                # touch file500 will created inside local repo
+#     command = "touch file500" 
+    
+   
+#  }
+ }
+
+resource "null_resource" "run_script" {
+
+    connection {
+      host        = aws_instance.server.public_ip
+      user        = "ubuntu"
+      private_key = file("~/.ssh/id_ed25519")
+    }
+     provisioner "file" {
+    source      = "dev.sh"
+    destination = "/home/ubuntu/dev.sh" #destination path on the remote instance copy the file10 from local to remote instance with the name file10
+  }
+
+  provisioner "remote-exec" {
+    inline = [
+       "echo 'hello from veera FDE NIT 9:00 am ' >> /home/ubuntu/file200",
+      
+        # "bash /home/ubuntu/dev.sh" # Assuming dev.sh is already on the instance 
+    ]
+  }
+   triggers = {
+      always_run = "${timestamp()}" # This will ensure the provisioner runs every time you apply, as the timestamp will always change.
+    }
+}
+
+
+
+
 
 #   triggers = {
 #     always_run = "${timestamp()}" # This will ensure the provisioner runs every time you apply, as the timestamp will always change.
