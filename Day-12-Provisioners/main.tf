@@ -144,7 +144,7 @@ resource "null_resource" "run_script" {
   }
    triggers = {
       always_run = "${timestamp()}" # This will ensure the provisioner runs every time you apply, as the timestamp will always change.
-    }
+    } 
 }
 
 

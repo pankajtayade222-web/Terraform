@@ -163,3 +163,7 @@ resource "null_resource" "run_script" {
 
 
 # How remote execution will work ?
+
+
+
+* Local execution ==> where terraform executing 

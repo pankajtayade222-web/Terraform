@@ -1,0 +1,2 @@
+1. create a RDS 
+    after create going to connect the RDS
